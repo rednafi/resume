@@ -1,0 +1,20 @@
+name: Purge jsDelivr CDN
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "resume-redowan-delowar.pdf"
+      - ".github/workflows/purge-jsdelivr.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  purge:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Purge jsDelivr cache for resume PDF
+        run: |
+          curl -fsSL "https://purge.jsdelivr.net/gh/${{ github.repository }}@main/resume-redowan-delowar.pdf"
