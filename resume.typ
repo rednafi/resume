@@ -18,10 +18,10 @@
 // ---------- document setup ----------
 
 #set document(title: "Redowan Delowar - Resume", author: "Redowan Delowar")
-#set page(paper: "a4", margin: (x: 1.48cm, top: 1.1cm, bottom: 1.1cm))
-#set text(font: "Helvetica Neue", size: 9.4pt)
-#set par(justify: false, leading: 0.5em)
-#set list(indent: 0.4em, spacing: 0.54em)
+#set page(paper: "a4", margin: (x: 1.25cm, top: 0.9cm, bottom: 0.9cm))
+#set text(font: "Helvetica Neue", size: 10pt)
+#set par(justify: false, leading: 0.44em)
+#set list(indent: 0.35em, spacing: 0.34em)
 
 #let gray = luma(100)
 #let rule-gray = luma(200)
@@ -119,8 +119,9 @@
 #v(0.16em)
 Hello. My name is Redowan. I am an electrical engineer turned software
 engineer with 8+ years in production systems. I move comfortably between
-product backends and platform infrastructure. My work spans #box[multi-region]
-databases, streaming pipelines, reliability, and AI agent infrastructure.
+product backends and platform infrastructure. My work spans product APIs,
+#box[multi-region] databases, streaming pipelines, reliability, and AI agent
+infrastructure.
 
 #v(0.06em)
 My core languages are Go, Python, and TypeScript. When the business needs it,
