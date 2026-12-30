@@ -117,13 +117,15 @@
 ]
 
 #v(0.16em)
-Over the past 8+ years I have built and operated production systems end to
-end, from architecture design to debugging and #box[on-call]. I currently lead
-technical projects on Wolt Drive, DoorDash's European #box[last-mile] delivery
-API, after previously working on Wolt's shared database, streaming, and
-observability infrastructure. I am most comfortable in Go and Python, ship
-production TypeScript when the work calls for it, and actively build
-production AI agents.
+Hello. My name is Redowan. I am an electrical engineer turned software
+engineer with 8+ years of experience building and operating production
+systems. I value simplicity, clear writing, and owning software end to end.
+
+#v(0.05em)
+I have experience across both product backends and the infrastructure
+platforms teams build on. I work primarily in Go and Python, ship TypeScript
+when needed, and focus on distributed systems, databases, streaming
+infrastructure, and AI agent infrastructure.
 
 // ---------- experience ----------
 
@@ -135,7 +137,7 @@ production AI agents.
   location: "Berlin, Germany",
   dates: "Oct 2023 - Present",
 )[
-  #text(fill: gray, size: 9pt)[Also serve as a Bar Raiser, calibrating engineering hiring loops.]
+  #text(fill: gray, size: 9pt)[I also serve as a Bar Raiser, calibrating engineering hiring loops.]
 
   #team(
     name: "Wolt Drive - Product Backend, Reliability & AI",
@@ -143,28 +145,24 @@ production AI agents.
     scope: "DoorDash's European white-label delivery API letting retail, e-commerce, and parcel customers dispatch couriers for their own orders (370k+ weekly deliveries across 32 countries).",
   )[
     - Proposed and built an #box[audit-logged] Go/gRPC #box[circuit-breaker]
-      service that stops assigning #box[card-on-delivery] orders to couriers
-      with faulty payment terminals. Failed card payments fell 64% as weekly
-      card volume grew 2.9x, and the state machine was reused to automatically
-      pause delivery zones when cities run out of couriers.
-    - Led the 9-week redesign of Wolt's #box[parcel-sending] pricing and
-      checkout flow across 6 countries (mobile, backend, legal), and aligned
-      internal support, chat, and refunds teams to unblock UK enterprise
-      launch two quarters ahead of roadmap.
-    - Designed and shipped live delivery chat for Drive's largest e-commerce
-      merchant (40% of volume) in other Wolt teams' TypeScript services,
-      letting guests message couriers from the embedded tracking page.
-    - Defined Drive's #box[user-facing] SLO and alerting standard after noisy
-      #box[on-call] alerts missed real outages, cutting weekly pages by nearly
-      90% and alert resolution time by 71%. Extended the standard to
+      pausing #box[card-on-delivery] for faulty courier terminals, cutting
+      failed card payments 64% as weekly volume grew 2.9x.
+    - Reused the #box[state-machine] design to #box[auto-pause] delivery zones
+      when cities run short on couriers.
+    - Led the 9-week #box[6-country] redesign of Wolt's #box[parcel-sending]
+      pricing and checkout across mobile, backend, and legal.
+    - Aligned support, chat, and refunds teams to unblock UK enterprise launch
+      two quarters ahead of roadmap.
+    - Shipped guest delivery chat for our largest merchant (40% of volume)
+      inside other Wolt teams' TypeScript services.
+    - Defined Drive's #box[user-facing] SLO and alerting standard (cutting
+      weekly pages nearly 90% and resolve time 71%) and extended it to
       Deliveroo's Express fleet.
     - Built and operate three production AI agents on AWS Strands and MCP for
       #box[on-call] triage, #box[company-wide] incident reporting, and
-      automated dependency resolution across 14 repositories.
-    - Worked on isolated Firecracker microVM sandboxes for background agent
-      execution and enforced runtime write policies and intervention guards
-      (AWS Strands, replay evals) so autonomous agents cannot take unsafe
-      actions.
+      dependency fixes across 14 repos.
+    - Worked on Firecracker microVM sandboxes for background agents and built
+      Strands runtime write policies, intervention guards, and replay evals.
 
     #tech("Go", "Python", "TypeScript", "gRPC", "Kafka", "Redis", "PostgreSQL", "Datadog", "AWS Strands", "MCP", "Firecracker")
   ]
@@ -175,20 +173,19 @@ production AI agents.
     scope: "Shared multi-region storage and centralized logging infrastructure for product teams across Wolt/DoorDash.",
   )[
     - #box[Co-designed] the Kubernetes #box[self-service] control plane and
-      built the Go #box[data-plane] proxy for the shared #box[multi-region]
-      Cassandra platform, providing client access and OpenTelemetry gRPC
-      observability.
-    - Led #box[zero-downtime] migrations for 10+ product teams onto the shared
-      database, operating against #box[team-defined] SLOs with Terraform,
-      automated rollouts, and scheduled backup and regional failover drills.
-    - Authored the cost and maintenance analysis behind selecting ClickHouse
-      for Wolt's centralized log platform, and built its OpenTelemetry,
-      Vector, and Kafka ingestion pipelines.
+      built the Go #box[data-plane] proxy (with OpenTelemetry gRPC tracing)
+      for our #box[multi-region] Cassandra platform.
+    - Led #box[zero-downtime] migrations for 10+ product teams, operating the
+      platform against SLOs with Terraform, automated rollouts and rollbacks,
+      and regional failover drills.
+    - Authored the cost analysis behind selecting ClickHouse for centralized
+      logging and built its OpenTelemetry, Vector, and Kafka ingestion
+      pipelines.
     - Traced shared #box[job-queue] tail latency to #box[head-of-line]
-      blocking and moved #box[latency-sensitive] jobs onto a dedicated Go
-      worker tier, lowering p99 #box[job-start] times across teams.
+      blocking and isolated critical jobs onto a dedicated Go worker tier,
+      cutting p99 #box[job-start] times across teams.
     - Founded Wolt's Go Chapter and Go hiring track, establishing interview
-      rubrics and shared Go design standards across engineering.
+      rubrics and shared Go design standards.
 
     #tech("Go", "Python", "Cassandra", "ClickHouse", "Kafka", "Kubernetes", "Terraform", "gRPC", "OpenTelemetry", "Vector")
   ]
