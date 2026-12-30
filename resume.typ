@@ -19,7 +19,7 @@
 
 #set document(title: "Redowan Delowar - Resume", author: "Redowan Delowar")
 #set page(paper: "a4", margin: (x: 1.25cm, top: 0.9cm, bottom: 0.9cm))
-#set text(font: "Helvetica Neue", size: 10pt)
+#set text(font: "Helvetica", size: 10pt)
 #set par(justify: false, leading: 0.44em)
 #set list(indent: 0.35em, spacing: 0.34em)
 
