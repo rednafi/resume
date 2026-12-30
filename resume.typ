@@ -20,8 +20,8 @@
 #set document(title: "Redowan Delowar - Resume", author: "Redowan Delowar")
 #set page(paper: "a4", margin: (x: 1.48cm, top: 1.1cm, bottom: 1.1cm))
 #set text(font: "Helvetica Neue", size: 9.4pt)
-#set par(justify: false, leading: 0.46em)
-#set list(indent: 0.4em, spacing: 0.36em)
+#set par(justify: false, leading: 0.5em)
+#set list(indent: 0.4em, spacing: 0.54em)
 
 #let gray = luma(100)
 #let rule-gray = luma(200)
@@ -101,7 +101,7 @@
 
 // ---------- header ----------
 
-#text(size: 17pt, weight: "bold", tracking: 0.04em)[REDOWAN DELOWAR]
+#text(size: 17pt, weight: "bold", tracking: 0.01em)[REDOWAN DELOWAR]
 
 #v(-0.35em)
 #text(size: 10.7pt, weight: "medium")[Backend, Distributed Systems & Platform Engineer]
@@ -118,14 +118,14 @@
 
 #v(0.16em)
 Hello. My name is Redowan. I am an electrical engineer turned software
-engineer with 8+ years of experience building and operating production
-systems. I value simplicity, clear writing, and owning software end to end.
+engineer with 8+ years in production systems. I move comfortably between
+product backends and platform infrastructure. My work spans #box[multi-region]
+databases, streaming pipelines, reliability, and AI agent infrastructure.
 
-#v(0.05em)
-I have experience across both product backends and the infrastructure
-platforms teams build on. I work primarily in Go and Python, ship TypeScript
-when needed, and focus on distributed systems, databases, streaming
-infrastructure, and AI agent infrastructure.
+#v(0.06em)
+My core languages are Go, Python, and TypeScript. When the business needs it,
+I dive into Kotlin, Scala, or legacy codebases without language dogma. I value
+simple designs, clear writing, and #box[end-to-end] ownership.
 
 // ---------- experience ----------
 
@@ -145,8 +145,8 @@ infrastructure, and AI agent infrastructure.
     scope: "DoorDash's European white-label delivery API letting retail, e-commerce, and parcel customers dispatch couriers for their own orders (370k+ weekly deliveries across 32 countries).",
   )[
     - Proposed and built an #box[audit-logged] Go/gRPC #box[circuit-breaker]
-      pausing #box[card-on-delivery] for faulty courier terminals, cutting
-      failed card payments 64% as weekly volume grew 2.9x.
+      pausing #box[card-on-delivery] for faulty courier terminals. Failed card
+      payments fell 64% as weekly volume grew 2.9x.
     - Reused the #box[state-machine] design to #box[auto-pause] delivery zones
       when cities run short on couriers.
     - Led the 9-week #box[6-country] redesign of Wolt's #box[parcel-sending]
@@ -155,13 +155,13 @@ infrastructure, and AI agent infrastructure.
       two quarters ahead of roadmap.
     - Shipped guest delivery chat for our largest merchant (40% of volume)
       inside other Wolt teams' TypeScript services.
-    - Defined Drive's #box[user-facing] SLO and alerting standard (cutting
-      weekly pages nearly 90% and resolve time 71%) and extended it to
+    - Defined Drive's #box[user-facing] SLO and alerting standard, cutting
+      weekly pages nearly 90% and resolve time 71%. Extended the standard to
       Deliveroo's Express fleet.
-    - Built and operate three production AI agents on AWS Strands and MCP for
+    - Built and operate three production AI agents on AWS Strands and MCP:
       #box[on-call] triage, #box[company-wide] incident reporting, and
       dependency fixes across 14 repos.
-    - Worked on Firecracker microVM sandboxes for background agents and built
+    - Worked on Firecracker microVM sandboxes for background agents. Built
       Strands runtime write policies, intervention guards, and replay evals.
 
     #tech("Go", "Python", "TypeScript", "gRPC", "Kafka", "Redis", "PostgreSQL", "Datadog", "AWS Strands", "MCP", "Firecracker")
@@ -172,19 +172,18 @@ infrastructure, and AI agent infrastructure.
     dates: "Oct 2023 - Mar 2026",
     scope: "Shared multi-region storage and centralized logging infrastructure for product teams across Wolt/DoorDash.",
   )[
-    - #box[Co-designed] the Kubernetes #box[self-service] control plane and
-      built the Go #box[data-plane] proxy (with OpenTelemetry gRPC tracing)
-      for our #box[multi-region] Cassandra platform.
-    - Led #box[zero-downtime] migrations for 10+ product teams, operating the
+    - #box[Co-designed] the Kubernetes #box[self-service] control plane for
+      our #box[multi-region] Cassandra platform. Built the Go #box[data-plane]
+      proxy with OpenTelemetry gRPC tracing.
+    - Led #box[zero-downtime] migrations for 10+ product teams. Operated the
       platform against SLOs with Terraform, automated rollouts and rollbacks,
       and regional failover drills.
     - Authored the cost analysis behind selecting ClickHouse for centralized
-      logging and built its OpenTelemetry, Vector, and Kafka ingestion
-      pipelines.
+      logging. Built its OpenTelemetry, Vector, and Kafka ingestion pipelines.
     - Traced shared #box[job-queue] tail latency to #box[head-of-line]
-      blocking and isolated critical jobs onto a dedicated Go worker tier,
+      blocking. Isolated critical jobs onto a dedicated Go worker tier,
       cutting p99 #box[job-start] times across teams.
-    - Founded Wolt's Go Chapter and Go hiring track, establishing interview
+    - Founded Wolt's Go Chapter and Go hiring track. Established interview
       rubrics and shared Go design standards.
 
     #tech("Go", "Python", "Cassandra", "ClickHouse", "Kafka", "Kubernetes", "Terraform", "gRPC", "OpenTelemetry", "Vector")
@@ -206,9 +205,9 @@ infrastructure, and AI agent infrastructure.
   - Extracted background job processing out of the Django monolith into a
     #box[Kafka-backed] worker service in Python and FastAPI that deploys and
     scales independently.
-  - Built Go edge agents running on medical instruments in customer labs to
-    stream diagnostic results to the backend, plus Python and Go SDKs for
-    querying #box[time-series] instrument data.
+  - Built Go edge agents on medical instruments in customer labs to stream
+    diagnostic results. Shipped Python and Go SDKs for querying
+    #box[time-series] instrument data.
 
   #tech("Go", "Python", "FastAPI", "Django", "PostgreSQL", "Kafka", "SQS", "AWS Lambda")
 ]
