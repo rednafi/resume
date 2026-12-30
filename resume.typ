@@ -148,12 +148,13 @@ simple designs, clear writing, and #box[end-to-end] ownership.
     - Proposed and built an #box[audit-logged] Go/gRPC #box[circuit-breaker]
       pausing #box[card-on-delivery] for faulty courier terminals. Failed card
       payments fell 64% as weekly volume grew 2.9x.
-    - Reused the #box[state-machine] design to #box[auto-pause] delivery zones
-      when cities run short on couriers.
+    - Reused the #box[circuit-breaker] state machine to #box[auto-pause]
+      delivery zones when cities run short on couriers.
     - Led the 9-week #box[6-country] redesign of Wolt's #box[parcel-sending]
       pricing and checkout across mobile, backend, and legal.
-    - Aligned support, chat, and refunds teams to unblock UK enterprise launch
-      two quarters ahead of roadmap.
+    - Defined the #box[order-visibility] API contract across support, chat,
+      and refunds teams, unblocking our UK enterprise launch two quarters
+      early.
     - Shipped guest delivery chat for our largest merchant (40% of volume)
       inside other Wolt teams' TypeScript services.
     - Defined Drive's #box[user-facing] SLO and alerting standard, cutting
@@ -162,8 +163,9 @@ simple designs, clear writing, and #box[end-to-end] ownership.
     - Built and operate three production AI agents on AWS Strands and MCP:
       #box[on-call] triage, #box[company-wide] incident reporting, and
       dependency fixes across 14 repos.
-    - Worked on Firecracker microVM sandboxes for background agents. Built
-      Strands runtime write policies, intervention guards, and replay evals.
+    - #box[Co-built] Firecracker microVM sandboxes to isolate background
+      agents. Added AWS Strands guards to block unsafe writes, pause for human
+      approval, and replay traces before shipping changes.
 
     #tech("Go", "Python", "TypeScript", "gRPC", "Kafka", "Redis", "PostgreSQL", "Datadog", "AWS Strands", "MCP", "Firecracker")
   ]
@@ -173,13 +175,13 @@ simple designs, clear writing, and #box[end-to-end] ownership.
     dates: "Oct 2023 - Mar 2026",
     scope: "Shared multi-region storage and centralized logging infrastructure for product teams across Wolt/DoorDash.",
   )[
-    - #box[Co-designed] the Kubernetes #box[self-service] control plane for
-      our #box[multi-region] Cassandra platform. Built the Go #box[data-plane]
-      proxy with OpenTelemetry gRPC tracing.
+    - #box[Co-designed] the Kubernetes control plane for #box[self-service]
+      #box[multi-region] Cassandra provisioning. Built the Go #box[data-plane]
+      proxy that routes and traces requests with OpenTelemetry.
     - Led #box[zero-downtime] migrations for 10+ product teams. Operated the
       platform against SLOs with Terraform, automated rollouts and rollbacks,
       and regional failover drills.
-    - Authored the cost analysis behind selecting ClickHouse for centralized
+    - Made the cost and maintenance case to select ClickHouse for centralized
       logging. Built its OpenTelemetry, Vector, and Kafka ingestion pipelines.
     - Traced shared #box[job-queue] tail latency to #box[head-of-line]
       blocking. Isolated critical jobs onto a dedicated Go worker tier,
