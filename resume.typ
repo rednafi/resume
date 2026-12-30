@@ -38,7 +38,7 @@
 #show heading.where(level: 1): it => {
   v(0.85em)
   block(breakable: false, sticky: true)[
-    #text(size: 8.5pt, weight: "medium", tracking: 0.07em, fill: gray, upper(it.body))
+    #text(size: 9pt, weight: "bold", tracking: 0.07em, fill: gray, upper(it.body))
     #v(-0.55em)
     #line(length: 100%, stroke: 0.5pt + rule-gray)
     #v(0.1em)
@@ -47,17 +47,17 @@
 
 // One job entry. Line 1: company in bold caps on the left, dates right-aligned.
 // Line 2: gray "title | location". Then the body (#team blocks or bullets + #tech).
-#let role(org: "", title: "", location: "", dates: "", org-size: 10.8pt, breakable: true, body) = block(breakable: breakable)[
+#let role(org: "", title: "", location: "", dates: "", org-size: 11pt, breakable: true, body) = block(breakable: breakable)[
   #v(0.45em)
   #block(breakable: false, sticky: true)[
     #grid(
       columns: (1fr, auto),
       align: (left + bottom, right + bottom),
       text(size: org-size, weight: "bold", tracking: 0.03em, upper(org)),
-      text(fill: gray, size: 9.2pt, dates),
+      text(fill: gray, size: 9pt, dates),
     )
     #v(-0.45em)
-    #text(fill: gray, size: 9.2pt)[#title | #location]
+    #text(fill: gray, size: 9pt)[#title | #location]
     #v(-0.08em)
   ]
   #body
@@ -69,7 +69,7 @@
   #grid(
     columns: (1fr, auto),
     align: (left + bottom, right + bottom),
-    text(size: 9.6pt, weight: "semibold")[#name],
+    text(size: 10pt, weight: "bold")[#name],
     text(fill: gray, size: 9pt, dates),
   )
   #if scope != none {
@@ -83,7 +83,7 @@
 // Faint per-role or per-team tech stack footnote.
 #let tech(..items) = {
   v(0.12em)
-  text(fill: gray, size: 8.8pt)[#emph[Tech:] #items.pos().join(", ")]
+  text(fill: gray, size: 9pt)[#emph[Tech:] #items.pos().join(", ")]
 }
 
 // Skills table: gray label on the left, comma-separated items on the right.
@@ -101,10 +101,10 @@
 
 // ---------- header ----------
 
-#text(size: 17pt, weight: "bold", tracking: 0.01em)[REDOWAN DELOWAR]
+#text(size: 18pt, weight: "bold", tracking: 0.01em)[REDOWAN DELOWAR]
 
 #v(-0.35em)
-#text(size: 10.7pt, weight: "medium")[Backend, Distributed Systems & Platform Engineer]
+#text(size: 11pt)[Backend, Distributed Systems & Platform Engineer]
 
 #v(-0.35em)
 #text(fill: gray, size: 9pt)[
@@ -283,6 +283,6 @@ readers):
   title: "BSc, Electrical & Electronic Engineering",
   location: "Dhaka, Bangladesh",
   dates: "2014 - 2018",
-  org-size: 10pt,
+  org-size: 10.5pt,
   breakable: false,
 )[]
