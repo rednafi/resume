@@ -138,34 +138,36 @@ simple designs, clear writing, and #box[end-to-end] ownership.
   location: "Berlin, Germany",
   dates: "Oct 2023 - Present",
 )[
-  #text(fill: gray, size: 9pt)[I also serve as a Bar Raiser, calibrating engineering hiring loops.]
+  #text(fill: gray, size: 9pt)[Bar Raiser for engineering interviews at Wolt/DoorDash.]
 
   #team(
     name: "Wolt Drive - Product Backend, Reliability & AI",
     dates: "Mar 2026 - Present",
-    scope: "DoorDash's European white-label delivery API letting retail, e-commerce, and parcel customers dispatch couriers for their own orders (370k+ weekly deliveries across 32 countries).",
+    scope: "DoorDash's European white-label delivery API. Retail, e-commerce, and parcel customers use it to dispatch couriers across 32 countries (370k+ deliveries a week).",
   )[
-    - Proposed and built an #box[audit-logged] Go/gRPC #box[circuit-breaker]
-      pausing #box[card-on-delivery] for faulty courier terminals. Failed card
-      payments fell 64% as weekly volume grew 2.9x.
-    - Reused the #box[circuit-breaker] state machine to #box[auto-pause]
-      delivery zones when cities run short on couriers.
-    - Led the 9-week #box[6-country] redesign of Wolt's #box[parcel-sending]
-      pricing and checkout across mobile, backend, and legal.
-    - Defined the #box[order-visibility] API contract across support, chat,
-      and refunds teams, unblocking our UK enterprise launch two quarters
-      early.
-    - Shipped guest delivery chat for our largest merchant (40% of volume)
-      inside other Wolt teams' TypeScript services.
-    - Defined Drive's #box[user-facing] SLO and alerting standard, cutting
-      weekly pages nearly 90% and resolve time 71%. Extended the standard to
-      Deliveroo's Express fleet.
-    - Built and operate three production AI agents on AWS Strands and MCP:
-      #box[on-call] triage, #box[company-wide] incident reporting, and
-      dependency fixes across 14 repos.
+    - Proposed and built an #box[audit-logged] Go/gRPC circuit breaker that
+      stops assigning #box[card-on-delivery] orders to couriers with broken
+      payment terminals. The failed card payment rate dropped 64% as weekly
+      card volume grew 2.9x. The team reused the state machine to pause delivery
+      zones during courier shortages.
+    - Led a #box[9-week] redesign of parcel pricing and checkout across 6
+      countries with mobile, backend, and legal.
+    - Defined the order visibility API contract across support, chat, and
+      refunds teams. This pulled the UK enterprise launch forward by two
+      quarters.
+    - Led guest delivery chat for Drive's largest merchant (40% of volume) and
+      shipped it directly in a partner team's TypeScript services.
+    - Defined Drive's #box[user-facing] SLO and alerting standard and led the
+      #box[on-call] overhaul. Weekly pages dropped nearly 90% and alert
+      resolution time fell 71%. Deliveroo's Express fleet adopted the same
+      standard.
+    - Built three production AI agents on AWS Strands and MCP for #box[on-call]
+      triage, #box[company-wide] incident reporting, and automated dependency
+      fixes across 14 repos.
     - #box[Co-built] Firecracker microVM sandboxes to isolate background
-      agents. Added AWS Strands guards to block unsafe writes, pause for human
-      approval, and replay traces before shipping changes.
+      agents. Added AWS Strands runtime guards that block unsafe writes and
+      pause for human approval. Wrote trace replay tests that run before
+      agent changes ship.
 
     #tech("Go", "Python", "TypeScript", "gRPC", "Kafka", "Redis", "PostgreSQL", "Datadog", "AWS Strands", "MCP", "Firecracker")
   ]
@@ -175,18 +177,19 @@ simple designs, clear writing, and #box[end-to-end] ownership.
     dates: "Oct 2023 - Mar 2026",
     scope: "Shared multi-region storage and centralized logging infrastructure for product teams across Wolt/DoorDash.",
   )[
-    - #box[Co-designed] the Kubernetes control plane for #box[self-service]
+    - #box[Co-designed] a Kubernetes control plane for #box[self-service]
       #box[multi-region] Cassandra provisioning. Built the Go #box[data-plane]
-      proxy that routes and traces requests with OpenTelemetry.
-    - Led #box[zero-downtime] migrations for 10+ product teams. Operated the
-      platform against SLOs with Terraform, automated rollouts and rollbacks,
-      and regional failover drills.
-    - Made the cost and maintenance case to select ClickHouse for centralized
-      logging. Built its OpenTelemetry, Vector, and Kafka ingestion pipelines.
-    - Traced shared #box[job-queue] tail latency to #box[head-of-line]
-      blocking. Isolated critical jobs onto a dedicated Go worker tier,
-      cutting p99 #box[job-start] times across teams.
-    - Founded Wolt's Go Chapter and Go hiring track. Established interview
+      proxy for rate limiting, load shedding, and OpenTelemetry tracing.
+    - Led #box[zero-downtime] migrations for 10+ product teams onto the shared
+      Cassandra platform. Operated the clusters against SLOs with Terraform,
+      automated rollouts and rollbacks, and regional failover drills.
+    - Wrote the cost and maintenance analysis that led Wolt to choose
+      ClickHouse for centralized logging. Built the OpenTelemetry, Vector, and
+      Kafka ingestion pipelines.
+    - Traced tail latency in a shared job queue to #box[head-of-line] blocking.
+      Moved #box[latency-sensitive] jobs onto a dedicated Go worker tier and
+      cut p99 job start times across teams.
+    - Founded Wolt's Go Chapter and Go hiring track. Wrote the interview
       rubrics and shared Go design standards.
 
     #tech("Go", "Python", "Cassandra", "ClickHouse", "Kafka", "Kubernetes", "Terraform", "gRPC", "OpenTelemetry", "Vector")
@@ -200,17 +203,17 @@ simple designs, clear writing, and #box[end-to-end] ownership.
   dates: "Sep 2020 - Jul 2023",
   breakable: false,
 )[
-  #text(fill: gray, size: 9pt)[Laboratory information system processing 100k+ diagnostic orders a month. Grew from feature work into owning external integrations, platform tooling, and production reliability.]
+  #text(fill: gray, size: 9pt)[Laboratory information system with 100k+ diagnostic orders a month. Started on feature work and later owned external integrations, platform tooling, and production reliability.]
 
-  - Built a Go and PostgreSQL webhook dispatcher delivering lab results to 90+
-    diagnostic centers with idempotent retries and SQS #box[dead-letter]
-    queues for failed deliveries.
-  - Extracted background job processing out of the Django monolith into a
-    #box[Kafka-backed] worker service in Python and FastAPI that deploys and
-    scales independently.
+  - Built a Go and PostgreSQL webhook dispatcher that sends lab results to 90+
+    diagnostic centers. It uses idempotent retries and SQS #box[dead-letter]
+    queues.
+  - Moved background jobs out of the Django monolith into a #box[Kafka-backed]
+    worker service in Python and FastAPI. The service deploys and scales on its
+    own.
   - Built Go edge agents on medical instruments in customer labs to stream
-    diagnostic results. Shipped Python and Go SDKs for querying
-    #box[time-series] instrument data.
+    diagnostic results. Shipped Python and Go SDKs to query #box[time-series]
+    instrument data.
 
   #tech("Go", "Python", "FastAPI", "Django", "PostgreSQL", "Kafka", "SQS", "AWS Lambda")
 ]
@@ -224,12 +227,12 @@ simple designs, clear writing, and #box[end-to-end] ownership.
 )[
   #text(fill: gray, size: 9pt)[Backend and data engineer on the microloan lending team.]
 
-  - Built and operated the #box[near-real-time] PostgreSQL, Kafka, and
-    Snowflake change data capture (CDC) pipeline powering lending analytics.
-  - Built the Python and Flask backend service that automated
-    #box[credit-eligibility] decisions for microloans.
+  - Built and operated the CDC pipeline that streamed PostgreSQL data through
+    Kafka to Snowflake for lending analytics.
+  - Wrote the Python and Flask backend service that automated credit
+    eligibility decisions for microloans.
 
-  #tech("Python", "FastAPI", "Flask", "PostgreSQL", "Kafka", "Snowflake")
+  #tech("Python", "Flask", "PostgreSQL", "Kafka", "Snowflake")
 ]
 
 // ---------- skills ----------
@@ -241,7 +244,7 @@ simple designs, clear writing, and #box[end-to-end] ownership.
   ("Backend & RPC", ("gRPC", "Protobuf", "REST", "Webhooks", "Kafka", "Redis", "Control & data planes")),
   ("Data & storage", ("PostgreSQL", "Cassandra", "ClickHouse", "Snowflake", "CDC pipelines", "Zero-downtime migrations")),
   ("Cloud & SRE", ("Kubernetes", "AWS (EKS, Lambda, SQS, S3)", "Terraform", "OpenTelemetry", "Datadog", "Vector", "SLOs", "Disaster recovery")),
-  ("AI systems", ("Production AI agents", "Firecracker sandboxes", "MCP", "AWS Strands", "Runtime policy guards", "Replay evals")),
+  ("AI systems", ("Production AI agents", "Firecracker sandboxes", "MCP", "AWS Strands", "Agent guardrails", "Agent evals")),
 )
 
 // ---------- writing ----------
@@ -251,19 +254,19 @@ simple designs, clear writing, and #box[end-to-end] ownership.
 Selected essays from #link("https://rednafi.com", "rednafi.com") (20k+ monthly
 readers):
 
-- #link("https://rednafi.com/ai/atelier-not-factory/", "Atelier, not software factory") - Why autonomous software factories break on ambiguous work, and how I stay in the loop with coding agents.
-- #link("https://rednafi.com/ai/agent-reconciliation-loop/", "Agents as reconciliation loops") - Using a #box[Kubernetes-style] observe, decide, apply, and report loop to structure production AI agents.
-- #link("https://rednafi.com/system/pg-isolation-ref/", "Postgres as an isolation reference model") - Using PostgreSQL isolation levels to compare guarantees across relational and #box[non-relational] databases.
-- #link("https://rednafi.com/system/pg-wait-for-lsn/", "Reading your own writes with WAIT FOR LSN in Postgres 19") - Solving #box[read-after-write] consistency on replicas without sticky sessions or polling workarounds.
+- #link("https://rednafi.com/ai/atelier-not-factory/", "Atelier, not software factory") - Why autonomous software factories break on ambiguous work and how I stay in the loop with coding agents.
+- #link("https://rednafi.com/ai/agent-reconciliation-loop/", "Agents as reconciliation loops") - A #box[Kubernetes-style] observe, decide, apply, and report loop for production AI agents.
+- #link("https://rednafi.com/system/pg-isolation-ref/", "Postgres as an isolation reference model") - PostgreSQL isolation levels as a way to compare guarantees across relational and #box[non-relational] databases.
+- #link("https://rednafi.com/system/pg-wait-for-lsn/", "Reading your own writes with WAIT FOR LSN in Postgres 19") - #box[Read-after-write] consistency on replicas without sticky sessions or polling workarounds.
 - #link("https://rednafi.com/go/supervised-fire-and-forget/", "Supervised fire-and-forget in Go") - Bounded worker pools for background tasks with #box[task-owned] contexts, panic recovery, and graceful shutdown.
 
 // ---------- open source & talks ----------
 
-= Open Source & Talks
+= Open source & talks
 
 - #link("https://github.com/rednafi/rexdiff", "rexdiff") - Go diff viewer for
   reviewing #box[coding-agent] changes inline and sending #box[line-anchored]
-  feedback back to the session.
+  feedback to the session.
 - #link("https://github.com/rednafi/fastapi-nano", "fastapi-nano") (1k+ GitHub
   stars) - Minimal FastAPI production template.
 - #link("https://www.youtube.com/watch?v=AtSutJ2rSr8", "Spoke at GDG Berlin")
